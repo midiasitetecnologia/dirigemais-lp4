@@ -14,7 +14,7 @@ export const FinalCTA = () => {
 
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 mb-8">
             <p className="text-gray-300 line-through text-lg mb-2">De R$ 347,00</p>
-            <p className="text-5xl md:text-6xl font-bold text-orange mb-2">Por R$ 247,00</p>
+            <p className="text-5xl md:text-6xl font-bold text-white mb-2">Por R$ 247,00</p>
             <p className="text-sm text-gray-300 mb-6">Investimento único - Acesso completo ao curso</p>
             
             <div className="inline-flex items-center gap-2 bg-orange/20 px-4 py-2 rounded-full mb-6">
