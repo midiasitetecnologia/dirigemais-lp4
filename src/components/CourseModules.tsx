@@ -1,3 +1,10 @@
+import { BookOpen, Users, Heart, Handshake } from "lucide-react";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+
+const moduleIcons = [BookOpen, Users, Heart, Handshake];
+
 const modules = [
   {
     number: 1,
@@ -45,42 +52,67 @@ const modules = [
 ];
 
 export const CourseModules = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="py-20 bg-beige">
+    <section className="py-20 bg-beige" ref={ref}>
       <div className="container px-4">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-navy">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="text-3xl md:text-4xl font-bold text-center mb-4 text-navy"
+        >
           Programação do Curso
-        </h2>
-        <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-center text-gray-600 mb-12 max-w-2xl mx-auto"
+        >
           Conteúdo completo e atualizado para manter você em conformidade com as exigências legais
-        </p>
+        </motion.p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {modules.map((module, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-lg p-6 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="text-sm font-semibold text-orange mb-2">
-                Módulo {module.number}
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-navy min-h-[3.5rem]">
-                {module.title}
-              </h3>
-              <ul className="space-y-2">
-                {module.topics.map((topic, topicIndex) => (
-                  <li
-                    key={topicIndex}
-                    className="flex items-start gap-2 text-sm text-gray-700"
-                  >
-                    <span className="text-orange mt-1">•</span>
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {modules.map((module, index) => {
+            const IconComponent = moduleIcons[index];
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 50 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+                transition={{ duration: 0.5, delay: index * 0.15 }}
+                className="bg-white rounded-lg p-6 shadow-md card-hover-glow group"
+              >
+                <motion.div
+                  animate={isInView ? { scale: [1, 1.2, 1] } : {}}
+                  transition={{ duration: 0.6, delay: index * 0.15 + 0.5 }}
+                  className="w-12 h-12 rounded-full bg-orange/10 flex items-center justify-center text-orange mb-4 group-hover:bg-orange group-hover:text-white transition-colors duration-300"
+                >
+                  <IconComponent className="w-6 h-6 icon-pulse-slow" />
+                </motion.div>
+                <div className="text-sm font-semibold text-orange mb-2">
+                  Módulo {module.number}
+                </div>
+                <h3 className="text-xl font-bold mb-4 text-navy min-h-[3.5rem]">
+                  {module.title}
+                </h3>
+                <ul className="space-y-2">
+                  {module.topics.map((topic, topicIndex) => (
+                    <li
+                      key={topicIndex}
+                      className="flex items-start gap-2 text-sm text-gray-700"
+                    >
+                      <span className="text-orange mt-1">•</span>
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
