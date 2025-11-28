@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 
 export const FinalCTA = () => {
   return (
-    <section className="py-20 text-white" style={{ background: 'linear-gradient(135deg, hsl(200, 100%, 50%), hsl(200, 100%, 60%), hsl(200, 100%, 50%))' }}>
+    <section className="py-20 text-white" style={{ background: 'linear-gradient(90deg, hsl(200, 100%, 50%), hsl(30, 100%, 50%))' }}>
       <div className="container px-4">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
