@@ -56,7 +56,7 @@ export const CourseModules = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="py-20 bg-beige" ref={ref}>
+    <section className="py-20 bg-gray-100" ref={ref}>
       <div className="container px-4">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -84,7 +84,7 @@ export const CourseModules = () => {
                 initial={{ opacity: 0, y: 50 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="bg-white rounded-lg p-6 shadow-md card-hover-glow group"
+                className="bg-white rounded-lg p-6 shadow-md card-hover-glow group border-2 border-orange"
               >
                 <motion.div
                   animate={isInView ? { scale: [1, 1.2, 1] } : {}}
