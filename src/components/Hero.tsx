@@ -56,14 +56,14 @@ const TypewriterText = ({ text }: { text: string }) => {
 
 export const Hero = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center bg-navy text-white overflow-hidden">
+    <section className="relative min-h-[90vh] flex items-center justify-center text-white overflow-hidden" style={{ backgroundColor: 'hsl(200, 100%, 50%)' }}>
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-30"
+        className="absolute inset-0 bg-cover bg-center opacity-20"
         style={{
           backgroundImage: "url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop')",
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-navy/95 via-navy/90 to-navy/95" />
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, hsl(200 100% 45% / 0.95), hsl(200 100% 55% / 0.9))' }} />
       <FloatingParticles />
       
       <div className="container relative z-10 px-4 py-20 text-center">
