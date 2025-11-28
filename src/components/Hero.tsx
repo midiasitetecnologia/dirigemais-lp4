@@ -145,7 +145,7 @@ export const Hero = () => {
             className="mb-8"
           >
             <p className="text-gray-300 line-through text-lg mb-2">De R$ 347,00</p>
-            <p className="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]">Por R$ 247,00</p>
+            <p className="text-5xl md:text-6xl font-bold text-orange mb-4 drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]">Por R$ 247,00</p>
           </motion.div>
 
           <motion.div
