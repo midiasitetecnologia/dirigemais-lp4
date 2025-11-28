@@ -58,7 +58,7 @@ export const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center text-white overflow-hidden" style={{ backgroundColor: 'hsl(200, 100%, 50%)' }}>
       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-70"
+        className="absolute inset-0 bg-cover bg-center opacity-90"
         style={{
           backgroundImage: "url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop')",
         }}

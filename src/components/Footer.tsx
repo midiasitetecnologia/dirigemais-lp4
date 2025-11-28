@@ -2,7 +2,7 @@ import logo from "@/assets/logo-dirige-mais.png";
 
 const Footer = () => {
   return (
-    <footer className="text-white py-12" style={{ backgroundColor: 'hsl(200, 100%, 50%)' }}>
+    <footer className="bg-gray-100 text-gray-800 py-12">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center justify-center text-center space-y-6">
           <img 
