@@ -6,6 +6,8 @@ import { CourseModules } from "@/components/CourseModules";
 import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { FinalCTA } from "@/components/FinalCTA";
+import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => {
   return (
@@ -18,6 +20,8 @@ const Index = () => {
       <Testimonials />
       <FAQ />
       <FinalCTA />
+      <Footer />
+      <WhatsAppButton />
     </div>
   );
 };
