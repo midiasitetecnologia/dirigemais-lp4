@@ -127,10 +127,11 @@ export const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 4, duration: 0.5 }}
+            className="mt-8"
           >
             <Button 
               size="lg" 
-              className="bg-orange hover:bg-orange-dark text-white font-bold px-12 py-6 text-3xl rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
+              className="bg-orange hover:bg-orange-dark text-white font-bold px-12 py-8 text-3xl rounded-2xl shadow-lg hover:shadow-xl transition-all hover:scale-105"
               onClick={() => document.getElementById('inscricao')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Garantir Minha Vaga Agora
