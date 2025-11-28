@@ -1,4 +1,4 @@
-import { Clock, Award } from "lucide-react";
+import { Clock, Award, Car, CircleAlert, Construction, TrafficCone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -20,6 +20,15 @@ const FloatingParticles = () => {
     top: Math.random() * 100,
     delay: Math.random() * 5,
   }));
+
+  const trafficIcons = [
+    { Icon: Car, left: 10, top: 20, delay: 0 },
+    { Icon: CircleAlert, left: 80, top: 30, delay: 2 },
+    { Icon: Construction, left: 20, top: 70, delay: 4 },
+    { Icon: TrafficCone, left: 70, top: 60, delay: 1 },
+    { Icon: Car, left: 50, top: 80, delay: 3 },
+    { Icon: CircleAlert, left: 90, top: 70, delay: 5 },
+  ];
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -57,6 +66,28 @@ const FloatingParticles = () => {
             delay: circle.delay,
           }}
         />
+      ))}
+      {trafficIcons.map((icon, index) => (
+        <motion.div
+          key={`icon-${index}`}
+          className="absolute text-white/30"
+          style={{
+            left: `${icon.left}%`,
+            top: `${icon.top}%`,
+          }}
+          animate={{
+            y: [0, -30, 0],
+            rotate: [0, 10, -10, 0],
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            delay: icon.delay,
+          }}
+        >
+          <icon.Icon size={48} />
+        </motion.div>
       ))}
     </div>
   );
