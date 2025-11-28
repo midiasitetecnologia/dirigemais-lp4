@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 const FloatingParticles = () => {
   const particles = Array.from({ length: 30 }, (_, i) => ({
     id: i,
-    size: Math.random() * 6 + 2,
+    size: Math.random() * 15 + 8,
     left: Math.random() * 100,
     top: Math.random() * 100,
     delay: Math.random() * 20,
@@ -15,7 +15,7 @@ const FloatingParticles = () => {
 
   const glowCircles = Array.from({ length: 5 }, (_, i) => ({
     id: i,
-    size: Math.random() * 150 + 100,
+    size: Math.random() * 250 + 200,
     left: Math.random() * 100,
     top: Math.random() * 100,
     delay: Math.random() * 5,
@@ -26,7 +26,7 @@ const FloatingParticles = () => {
       {particles.map((particle) => (
         <div
           key={particle.id}
-          className="absolute rounded-full bg-orange/20 floating-particle animate-pulse"
+          className="absolute rounded-full bg-orange/40 floating-particle animate-pulse"
           style={{
             width: `${particle.size}px`,
             height: `${particle.size}px`,
@@ -40,7 +40,7 @@ const FloatingParticles = () => {
       {glowCircles.map((circle) => (
         <motion.div
           key={`glow-${circle.id}`}
-          className="absolute rounded-full bg-white/5 backdrop-blur-sm"
+          className="absolute rounded-full bg-white/10 backdrop-blur-sm"
           style={{
             width: `${circle.size}px`,
             height: `${circle.size}px`,
@@ -49,7 +49,7 @@ const FloatingParticles = () => {
           }}
           animate={{
             scale: [1, 1.3, 1],
-            opacity: [0.3, 0.6, 0.3],
+            opacity: [0.5, 0.8, 0.5],
           }}
           transition={{
             duration: 8,
