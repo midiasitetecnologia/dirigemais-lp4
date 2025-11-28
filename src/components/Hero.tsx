@@ -117,7 +117,7 @@ export const Hero = () => {
           >
             <Button 
               size="lg" 
-              className="bg-orange hover:bg-orange-dark text-white font-bold px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105"
+              className="bg-transparent border-2 border-white hover:bg-white/10 text-white font-bold px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105"
             >
               🔥 Apenas 15 vagas restantes!
             </Button>
@@ -130,7 +130,7 @@ export const Hero = () => {
           >
             <Button 
               size="lg" 
-              className="bg-orange hover:bg-orange-dark text-white font-bold px-12 py-6 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
+              className="bg-orange hover:bg-orange-dark text-white font-bold px-12 py-6 text-3xl rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
               onClick={() => document.getElementById('inscricao')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Garantir Minha Vaga Agora
