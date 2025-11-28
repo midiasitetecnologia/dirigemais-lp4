@@ -4,15 +4,6 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const FloatingParticles = () => {
-  const particles = Array.from({ length: 30 }, (_, i) => ({
-    id: i,
-    size: Math.random() * 15 + 8,
-    left: Math.random() * 100,
-    top: Math.random() * 100,
-    delay: Math.random() * 20,
-    duration: Math.random() * 10 + 15,
-  }));
-
   const glowCircles = Array.from({ length: 5 }, (_, i) => ({
     id: i,
     size: Math.random() * 250 + 200,
@@ -32,20 +23,6 @@ const FloatingParticles = () => {
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {particles.map((particle) => (
-        <div
-          key={particle.id}
-          className="absolute rounded-full bg-orange/40 floating-particle animate-pulse"
-          style={{
-            width: `${particle.size}px`,
-            height: `${particle.size}px`,
-            left: `${particle.left}%`,
-            top: `${particle.top}%`,
-            animationDelay: `${particle.delay}s`,
-            animationDuration: `${particle.duration}s`,
-          }}
-        />
-      ))}
       {glowCircles.map((circle) => (
         <motion.div
           key={`glow-${circle.id}`}
