@@ -4,12 +4,21 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const FloatingParticles = () => {
-  const particles = Array.from({ length: 20 }, (_, i) => ({
+  const particles = Array.from({ length: 30 }, (_, i) => ({
     id: i,
-    size: Math.random() * 4 + 2,
+    size: Math.random() * 6 + 2,
     left: Math.random() * 100,
     top: Math.random() * 100,
     delay: Math.random() * 20,
+    duration: Math.random() * 10 + 15,
+  }));
+
+  const glowCircles = Array.from({ length: 5 }, (_, i) => ({
+    id: i,
+    size: Math.random() * 150 + 100,
+    left: Math.random() * 100,
+    top: Math.random() * 100,
+    delay: Math.random() * 5,
   }));
 
   return (
@@ -17,13 +26,35 @@ const FloatingParticles = () => {
       {particles.map((particle) => (
         <div
           key={particle.id}
-          className="absolute rounded-full bg-orange/20 floating-particle"
+          className="absolute rounded-full bg-orange/20 floating-particle animate-pulse"
           style={{
             width: `${particle.size}px`,
             height: `${particle.size}px`,
             left: `${particle.left}%`,
             top: `${particle.top}%`,
             animationDelay: `${particle.delay}s`,
+            animationDuration: `${particle.duration}s`,
+          }}
+        />
+      ))}
+      {glowCircles.map((circle) => (
+        <motion.div
+          key={`glow-${circle.id}`}
+          className="absolute rounded-full bg-white/5 backdrop-blur-sm"
+          style={{
+            width: `${circle.size}px`,
+            height: `${circle.size}px`,
+            left: `${circle.left}%`,
+            top: `${circle.top}%`,
+          }}
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            delay: circle.delay,
           }}
         />
       ))}
