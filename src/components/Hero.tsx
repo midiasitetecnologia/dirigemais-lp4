@@ -1,5 +1,58 @@
 import { Clock, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+
+const FloatingParticles = () => {
+  const particles = Array.from({ length: 20 }, (_, i) => ({
+    id: i,
+    size: Math.random() * 4 + 2,
+    left: Math.random() * 100,
+    top: Math.random() * 100,
+    delay: Math.random() * 20,
+  }));
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {particles.map((particle) => (
+        <div
+          key={particle.id}
+          className="absolute rounded-full bg-orange/20 floating-particle"
+          style={{
+            width: `${particle.size}px`,
+            height: `${particle.size}px`,
+            left: `${particle.left}%`,
+            top: `${particle.top}%`,
+            animationDelay: `${particle.delay}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+};
+
+const TypewriterText = ({ text }: { text: string }) => {
+  const [displayedText, setDisplayedText] = useState("");
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (currentIndex < text.length) {
+      const timeout = setTimeout(() => {
+        setDisplayedText((prev) => prev + text[currentIndex]);
+        setCurrentIndex((prev) => prev + 1);
+      }, 50);
+
+      return () => clearTimeout(timeout);
+    }
+  }, [currentIndex, text]);
+
+  return (
+    <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight min-h-[7rem] md:min-h-[9rem]">
+      {displayedText}
+      <span className="animate-pulse">|</span>
+    </h1>
+  );
+};
 
 export const Hero = () => {
   return (
@@ -11,50 +64,87 @@ export const Hero = () => {
         }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-navy/95 via-navy/90 to-navy/95" />
+      <FloatingParticles />
       
-      <div className="container relative z-10 px-4 py-20 text-center animate-fade-in">
-        <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-          Reciclagem para Condutores Infratores
-        </h1>
-        <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-gray-200">
-          Mantenha-se atualizado com as exigências legais e aprimore suas habilidades profissionais com nosso curso completo.
-        </p>
-        
-        <div className="flex flex-wrap gap-4 justify-center mb-8">
-          <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-            <Clock className="w-5 h-5" />
-            <span>16 horas</span>
-          </div>
-          <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
-            <Award className="w-5 h-5" />
-            <span>Certificado Reconhecido</span>
-          </div>
-        </div>
-
-        <div className="mb-8">
-          <p className="text-gray-300 line-through text-lg mb-2">De R$ 347,00</p>
-          <p className="text-5xl md:text-6xl font-bold text-orange mb-4">Por R$ 247,00</p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
-          <Button 
-            size="lg" 
-            className="bg-orange hover:bg-orange-dark text-white font-bold px-8 py-6 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
-          >
-            🔥 Apenas 15 vagas restantes!
-          </Button>
-        </div>
-        
-        <Button 
-          size="lg" 
-          className="bg-orange hover:bg-orange-dark text-white font-bold px-12 py-6 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
+      <div className="container relative z-10 px-4 py-20 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
         >
-          Garantir Minha Vaga Agora
-        </Button>
-        
-        <p className="mt-6 text-sm text-gray-300 flex items-center justify-center gap-2">
-          ⏰ Promoção válida por tempo limitado
-        </p>
+          <TypewriterText text="Reciclagem para Condutores Infratores" />
+          
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 2, duration: 0.8 }}
+            className="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-gray-200"
+          >
+            Mantenha-se atualizado com as exigências legais e aprimore suas habilidades profissionais com nosso curso completo.
+          </motion.p>
+          
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 2.5, duration: 0.5 }}
+            className="flex flex-wrap gap-4 justify-center mb-8"
+          >
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+              <Clock className="w-5 h-5" />
+              <span>16 horas</span>
+            </div>
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+              <Award className="w-5 h-5" />
+              <span>Certificado Reconhecido</span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 3, duration: 0.5 }}
+            className="mb-8"
+          >
+            <p className="text-gray-300 line-through text-lg mb-2">De R$ 347,00</p>
+            <p className="text-5xl md:text-6xl font-bold text-orange mb-4">Por R$ 247,00</p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 3.5, duration: 0.5 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6"
+          >
+            <Button 
+              size="lg" 
+              className="bg-orange hover:bg-orange-dark text-white font-bold px-8 py-6 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
+            >
+              🔥 Apenas 15 vagas restantes!
+            </Button>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 4, duration: 0.5 }}
+          >
+            <Button 
+              size="lg" 
+              className="bg-orange hover:bg-orange-dark text-white font-bold px-12 py-6 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
+            >
+              Garantir Minha Vaga Agora
+            </Button>
+          </motion.div>
+          
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 4.5, duration: 0.5 }}
+            className="mt-6 text-sm text-gray-300 flex items-center justify-center gap-2"
+          >
+            ⏰ Promoção válida por tempo limitado
+          </motion.p>
+        </motion.div>
       </div>
     </section>
   );
