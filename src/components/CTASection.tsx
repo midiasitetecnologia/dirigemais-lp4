@@ -13,6 +13,7 @@ export const CTASection = () => {
         <Button 
           size="lg" 
           className="bg-orange hover:bg-orange-dark text-white font-bold px-12 py-6 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"
+          onClick={() => document.getElementById('inscricao')?.scrollIntoView({ behavior: 'smooth' })}
         >
           Ver Oferta Especial
         </Button>
