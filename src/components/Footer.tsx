@@ -2,17 +2,24 @@ import logo from "@/assets/logo-dirige-mais.png";
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-100 text-gray-800 py-12">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center justify-center text-center space-y-6">
-          <img 
-            src={logo} 
-            alt="Dirige + Logo" 
-            className="h-20 w-auto"
-          />
-          <div className="space-y-2">
-            <p className="text-sm">© 2025 Dirige +. Todos os direitos reservados.</p>
-            <p className="text-sm">CNPJ: 57.879.344/0001-30</p>
+    <footer className="border-t border-border py-12 bg-background">
+      <div className="container">
+        <div className="grid md:grid-cols-3 gap-8 items-start">
+          <div>
+            <img src={logo} alt="Dirige+" className="h-12 w-auto mb-3" />
+            <p className="text-sm text-muted-foreground max-w-xs">
+              Educação de trânsito acessível para condutores em todo o Brasil.
+            </p>
+          </div>
+          <div className="text-sm text-muted-foreground space-y-2">
+            <p className="font-semibold text-foreground">Contato</p>
+            <p>WhatsApp: (48) 99115-8820</p>
+            <p>Suporte durante todo o curso</p>
+          </div>
+          <div className="text-sm text-muted-foreground space-y-2 md:text-right">
+            <p className="font-semibold text-foreground">Dirige +</p>
+            <p>CNPJ: 57.879.344/0001-30</p>
+            <p>© 2025 Dirige +. Todos os direitos reservados.</p>
           </div>
         </div>
       </div>

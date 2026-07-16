@@ -2,129 +2,116 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Design system — Editorial Soft Gray + Dirige+ Blue/Orange */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 0 0% 98%;              /* #FAFAFA */
+    --foreground: 220 20% 12%;           /* deep neutral ink */
+
+    --surface: 210 14% 96%;              /* #E8ECEF-ish */
+    --surface-foreground: 220 20% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 220 20% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 20% 12%;
 
-    --primary: 200 100% 50%;
+    --primary: 204 100% 50%;             /* #0099FF Dirige+ blue */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 95% 95%;
-    --secondary-foreground: 200 100% 30%;
+    --accent: 20 100% 55%;               /* Dirige+ orange */
+    --accent-foreground: 0 0% 100%;
 
-    --muted: 200 95% 95%;
-    --muted-foreground: 200 20% 40%;
+    --secondary: 210 14% 94%;
+    --secondary-foreground: 220 20% 20%;
 
-    --accent: 200 95% 95%;
-    --accent-foreground: 200 100% 30%;
+    --muted: 210 14% 94%;
+    --muted-foreground: 220 10% 42%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 204 100% 50%;
 
-    --radius: 0.5rem;
+    --radius: 0.875rem;
 
-    /* Custom colors for this project */
-    --navy: 200 100% 50%;
-    --navy-light: 200 100% 60%;
-    --orange: 24 95% 53%;
-    --orange-dark: 24 95% 45%;
-    --beige: 43 74% 86%;
-    
-    --hero-gradient: linear-gradient(135deg, hsl(200 100% 45% / 0.95), hsl(200 100% 50% / 0.9));
+    /* Legacy tokens kept for shadcn compat */
+    --navy: 220 25% 15%;
+    --navy-light: 220 20% 30%;
+    --orange: 20 100% 55%;
+    --orange-dark: 20 100% 48%;
+
+    --shadow-soft: 0 4px 20px -8px hsl(220 20% 20% / 0.08);
+    --shadow-elevated: 0 20px 50px -20px hsl(204 100% 40% / 0.18);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
   }
 
   .dark {
-    --background: 200 100% 15%;
-    --foreground: 0 0% 100%;
-
-    --card: 200 90% 20%;
-    --card-foreground: 0 0% 100%;
-
-    --popover: 200 90% 20%;
-    --popover-foreground: 0 0% 100%;
-
-    --primary: 24 95% 53%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 200 80% 25%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 200 80% 25%;
-    --muted-foreground: 200 20% 70%;
-
-    --accent: 24 95% 53%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 200 80% 30%;
-    --input: 200 80% 30%;
-    --ring: 24 95% 53%;
+    --background: 220 25% 8%;
+    --foreground: 0 0% 98%;
+    --card: 220 22% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 220 22% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 204 100% 55%;
+    --primary-foreground: 220 25% 8%;
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 65%;
+    --accent: 20 100% 58%;
+    --accent-foreground: 220 25% 8%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 204 100% 55%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Epilogue', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Urbanist', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
-  .card-hover-glow {
-    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-orange/20;
+  .font-display { font-family: 'Urbanist', system-ui, sans-serif; }
+  .font-body { font-family: 'Epilogue', system-ui, sans-serif; }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
   }
 
-  .icon-pulse-slow {
-    animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  .bg-dots {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
-  @keyframes pulse-slow {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.8;
-      transform: scale(1.05);
-    }
-  }
-
-  .floating-particle {
-    animation: float 20s infinite ease-in-out;
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0) translateX(0);
-    }
-    25% {
-      transform: translateY(-20px) translateX(10px);
-    }
-    50% {
-      transform: translateY(-40px) translateX(-10px);
-    }
-    75% {
-      transform: translateY(-20px) translateX(10px);
-    }
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
