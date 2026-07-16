@@ -1,71 +1,43 @@
 import { Award, Laptop, Clock, RefreshCw } from "lucide-react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 
 const reasons = [
-  {
-    icon: Award,
-    title: "Certificado Válido",
-    description: "Certificado reconhecido e aceito em todo território nacional",
-  },
-  {
-    icon: Laptop,
-    title: "Curso Online",
-    description: "Acesse de qualquer lugar, no seu próprio ritmo",
-  },
-  {
-    icon: Clock,
-    title: "16 Horas de Conteúdo",
-    description: "Carga horária completa conforme exigência legal",
-  },
-  {
-    icon: RefreshCw,
-    title: "Conteúdo Atualizado",
-    description: "Material sempre atualizado com as últimas mudanças na legislação",
-  },
+  { icon: Award, title: "Certificado válido", description: "Documento aceito por DETRANs em todo o Brasil." },
+  { icon: Laptop, title: "Estude de onde quiser", description: "Acesse pelo celular, tablet ou computador." },
+  { icon: Clock, title: "16 horas oficiais", description: "Carga horária completa conforme exigência legal." },
+  { icon: RefreshCw, title: "Sempre atualizado", description: "Conteúdo revisado com base na legislação vigente." },
 ];
 
 export const WhyChoose = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section className="py-20 bg-white" ref={ref}>
-      <div className="container px-4">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-bold text-center mb-4 text-navy"
-        >
-          Por Que Escolher Nosso Curso?
-        </motion.h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 max-w-5xl mx-auto">
-          {reasons.map((reason, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="flex gap-4 p-6 rounded-lg border border-gray-200 hover:border-orange card-hover-glow group"
-            >
-              <div className="flex-shrink-0">
-                <motion.div
-                  animate={isInView ? { rotate: [0, 360] } : {}}
-                  transition={{ duration: 1, delay: index * 0.15 + 0.5 }}
-                  className="w-12 h-12 rounded-full bg-orange/10 flex items-center justify-center text-orange group-hover:bg-orange group-hover:text-white transition-colors duration-300"
-                >
-                  <reason.icon className="w-6 h-6 icon-pulse-slow" />
-                </motion.div>
+    <section className="py-20 md:py-24 bg-surface">
+      <div className="container">
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-4">
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">Diferenciais</p>
+            <h2 className="font-display font-bold text-3xl md:text-4xl text-balance mb-4">
+              Feito para quem tem pressa de voltar a dirigir
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              Um curso direto ao ponto, com linguagem acessível e o rigor técnico exigido pela legislação de trânsito.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
+            {reasons.map((r, i) => (
+              <div
+                key={i}
+                className="p-6 rounded-2xl bg-card border border-border flex gap-4 hover:shadow-soft transition-shadow"
+              >
+                <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
+                  <r.icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-semibold text-lg mb-1">{r.title}</h3>
+                  <p className="text-sm text-muted-foreground">{r.description}</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2 text-navy">{reason.title}</h3>
-                <p className="text-gray-600">{reason.description}</p>
-              </div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

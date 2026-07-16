@@ -1,3 +1,4 @@
+import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Benefits } from "@/components/Benefits";
 import { WhyChoose } from "@/components/WhyChoose";
@@ -11,15 +12,18 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
-      <Hero />
-      <Benefits />
-      <WhyChoose />
-      <CTASection />
-      <CourseModules />
-      <Testimonials />
-      <FAQ />
-      <FinalCTA />
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main>
+        <Hero />
+        <Benefits />
+        <CourseModules />
+        <WhyChoose />
+        <Testimonials />
+        <CTASection />
+        <FAQ />
+        <FinalCTA />
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>
